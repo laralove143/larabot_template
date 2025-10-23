@@ -13,7 +13,14 @@ config :nostrum,
   ffmpeg: nil,
   # log_full_events: true,
   # log_dispatch_events: true,
-  gateway_intents: []
+  gateway_intents: [],
+  caches: %{
+    channel_guild_mapping: Nostrum.Cache.ChannelGuildMapping.NoOp,
+    guilds: Nostrum.Cache.GuildCache.NoOp,
+    members: Nostrum.Cache.MemberCache.NoOp,
+    presences: Nostrum.Cache.PresenceCache.NoOp,
+    users: Nostrum.Cache.UserCache.NoOp
+  }
 
 config :logger, :console,
   level: if(Mix.env() == :prod, do: :info, else: :debug),
